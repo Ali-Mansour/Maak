@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Maak | Riyad Bank · app download</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f5f7fa 0%, #e9ecf0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255,255,255,0.6);
+            padding: 2.5rem 2rem 2.8rem;
+            border: 1px solid rgba(255,255,255,0.6);
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1c2e4a, #2b3f5e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+        }
+
+        .sub {
+            color: #3d4f6e;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px dashed #b9c4d4;
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .store-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 0.8rem;
+        }
+
+        .store-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: white;
+            background: #1c2e4a;
+            box-shadow: 0 10px 20px -5px rgba(0,20,40,0.3);
+            transition: all 0.15s ease;
+            border: 1px solid rgba(255,255,255,0.25);
+            gap: 0.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .store-link.apple {
+            background: #2c3e5c; /* deep navy */
+        }
+
+        .store-link.google {
+            background: #1e3a5f; /* slightly different tone */
+        }
+
+        .store-link:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+            box-shadow: 0 18px 25px -8px #0b1a2e;
+        }
+
+        .store-link:active {
+            transform: translateY(2px);
+            box-shadow: 0 5px 12px -4px #0b1a2e;
+        }
+
+        .store-icon {
+            width: 32px;
+            height: 32px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .fallback-message {
+            background: #dfe6edc0;
+            padding: 1rem 1.5rem;
+            border-radius: 100px;
+            font-size: 1rem;
+            color: #1c2e4a;
+            border: 1px solid #ffffffaa;
+            backdrop-filter: blur(5px);
+            margin-top: 2rem;
+            display: inline-block;
+        }
+
+        .device-hint {
+            color: #4b5e7a;
+            font-size: 0.95rem;
+            margin-top: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #eef2f6b0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(4px);
+            border: 1px solid white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .android-badge, .ios-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background: #33a555;
+            display: inline-block;
+        }
+
+        .dot.ios-dot {
+            background: #5c5cff;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #bac8dc, transparent);
+            margin: 1.8rem 0 0.8rem;
+        }
+
+        /* always visible only one link based on device, but we keep both in dom – hidden via js */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(145deg, #1a232f, #131b26);
+            }
+            .card {
+                background: rgba(30, 38, 50, 0.85);
+                border-color: #3f4a5b;
+            }
+            h1 {
+                background: linear-gradient(135deg, #b3c6e0, #d6e2f5);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .sub, .device-hint {
+                color: #b7c7dd;
+            }
+            .fallback-message {
+                background: #283244c0;
+                color: #d5e0f0;
+                border-color: #5e6f88;
+            }
+            .device-hint {
+                background: #262f3eb0;
+                color: #ccdbf5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" role="main">
+        <h1>Maak | Riyad Bank</h1>
+        <div class="sub">download the official app</div>
+
+        <!-- both store links – always present but visibility toggled by js -->
+        <div class="store-container">
+            <!-- Apple App Store link (iOS) - Maak Riyad Bank -->
+            <a href="https://apps.apple.com/us/app/maak-riyad-bank/id6758004081" 
+               class="store-link apple" 
+               id="apple-link"
+               target="_blank" 
+               rel="noopener noreferrer">
+                <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.6 12.6c-.1-1.8.8-3.2 2.2-4.2-.9-1.3-2.3-2-4-2.1-1.7-.1-3.5 1-4.4 1-.9 0-2.5-.9-4-.9-2.1 0-4.1 1.2-5.2 3.1-1.4 2.4-1.1 6.9 1.6 10 .8 1.1 1.8 2 2.9 2 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.3-.9 3.1-2 .9-1.3 1.3-2.5 1.3-3.9zm-3.8-7.3c.8-1 1.2-2.2 1-3.3-1 .1-2.2.6-3 1.4-.8.8-1.3 1.9-1.2 3 .9.1 1.9-.4 2.7-1.1z"/>
+                </svg>
+                <span>App Store (iOS)</span>
+            </a>
+
+            <!-- Google Play Store link (Android) - Maak Riyad Bank -->
+            <a href="https://play.google.com/store/apps/details?id=com.riyadbank.staff.maak" 
+               class="store-link google" 
+               id="google-link"
+               target="_blank" 
+               rel="noopener noreferrer">
+                <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.2 3.2c-.1.2-.2.5-.2.8v16c0 .3.1.6.2.9l8.8-8.8-8.8-8.9zm10.5 6.1L6.3 20.6l8.4-4.8 4.4-2.5-4.4-4zm.9 5.5l-3.8 2.2 7.3 4.2c.5.3 1.1.1 1.3-.4.1-.2.1-.3.1-.5v-4.2l-4.9-2.7zM6.3 3.4l8.4 4.8 4.9-2.7-4.4-2.5-8.4-4.8c-.5-.3-1.1-.1-1.3.4-.1.1-.1.3-.1.4v4.2l-4.4 2.5 4.4 2.6v-4.2l7.3-4.2-7.3 4.2z"/>
+                </svg>
+                <span>Google Play (Android)</span>
+            </a>
+        </div>
+
+        <!-- fallback / info line if detection fails (rare) -->
+        <div id="fallback-note" class="fallback-message hidden">
+            ⚡ could not detect OS — both links shown
+        </div>
+
+        <hr />
+
+        <div class="device-hint" id="device-indicator">
+            <span>📱 detecting device</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Two link elements
+            const appleLink = document.getElementById('apple-link');
+            const googleLink = document.getElementById('google-link');
+            const fallbackDiv = document.getElementById('fallback-note');
+            const deviceIndicator = document.getElementById('device-indicator');
+
+            // Helper to show both (fallback)
+            function showBothLinks(reason) {
+                appleLink?.classList.remove('hidden');
+                googleLink?.classList.remove('hidden');
+                if (fallbackDiv) {
+                    fallbackDiv.classList.remove('hidden');
+                    // optional: update text with reason, but keep generic
+                }
+                if (deviceIndicator) {
+                    deviceIndicator.innerHTML = `<span>🔄 both stores shown (${reason})</span>`;
+                }
+            }
+
+            // Detect iOS: 
+            // - iPadOS 13+ returns "MacIntel" but with touch points – better to use maxTouchPoints, but we rely on userAgent for most.
+            //   For simplicity we use classic detection: /iPad|iPhone|iPod/. Also include Mac with touch for iPad.
+            function isIOS() {
+                const ua = window.navigator.userAgent;
+                const iosDevices = /iPhone|iPad|iPod/i.test(ua);
+                // iPad from iOS 13 uses "Macintosh" but also has touch. Many rely on navigator.platform and touch points
+                const isIpad = /Macintosh/i.test(ua) && 'ontouchend' in document; // basic iPad detection
+                return iosDevices || isIpad;
+            }
+
+            function isAndroid() {
+                return /Android/i.test(window.navigator.userAgent);
+            }
+
+            try {
+                const iOS = isIOS();
+                const android = isAndroid();
+
+                // Hide both initially (then show appropriate)
+                appleLink.classList.add('hidden');
+                googleLink.classList.add('hidden');
+                fallbackDiv.classList.add('hidden'); // ensure hidden
+
+                if (iOS) {
+                    // iOS device -> show only apple link
+                    appleLink.classList.remove('hidden');
+                    googleLink.classList.add('hidden');
+                    deviceIndicator.innerHTML = `
+                        <span class="ios-badge">
+                            <span class="dot ios-dot"></span> iOS device · showing App Store
+                        </span>
+                    `;
+                } else if (android) {
+                    // Android -> show only google play link
+                    googleLink.classList.remove('hidden');
+                    appleLink.classList.add('hidden');
+                    deviceIndicator.innerHTML = `
+                        <span class="android-badge">
+                            <span class="dot" style="background:#3ddc84;"></span> Android device · showing Play Store
+                        </span>
+                    `;
+                } else {
+                    // unknown device (windows pc, linux, etc) -> show both links (polite fallback)
+                    appleLink.classList.remove('hidden');
+                    googleLink.classList.remove('hidden');
+                    deviceIndicator.innerHTML = `<span>💻 desktop / unknown · both stores</span>`;
+                    // optional: also show fallback message
+                    fallbackDiv.classList.remove('hidden');
+                }
+
+                // one extra touch: if both hidden unexpectedly (should not happen) show fallback
+                if (appleLink.classList.contains('hidden') && googleLink.classList.contains('hidden')) {
+                    showBothLinks('fallback');
+                }
+
+                // adjust links to open in new tab, but also can add smart app redirect? 
+                // Already target="_blank", we keep it.
+                // optionally set the href with correct utm if needed, but example urls are fine.
+
+            } catch (e) {
+                // If any js error, show both links gracefully
+                console.warn('device detection error', e);
+                showBothLinks('error');
+            }
+
+            // Final safe guard: if both still hidden after logic, force show both
+            if (appleLink.classList.contains('hidden') && googleLink.classList.contains('hidden')) {
+                appleLink.classList.remove('hidden');
+                googleLink.classList.remove('hidden');
+                if (fallbackDiv) fallbackDiv.classList.remove('hidden');
+                deviceIndicator.innerHTML = `<span>⚠️ showing all stores (fallback)</span>`;
+            }
+        })();
+    </script>
+</body>
+</html>
