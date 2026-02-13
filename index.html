@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -23,7 +23,7 @@
         }
 
         .card {
-            max-width: 520px;
+            max-width: 560px;
             width: 100%;
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
@@ -36,10 +36,6 @@
             transition: transform 0.2s ease;
         }
 
-        .card:hover {
-            transform: scale(1.01);
-        }
-
         h1 {
             font-size: 2.1rem;
             font-weight: 600;
@@ -48,17 +44,34 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 0.4rem;
+            margin-bottom: 2rem;
         }
 
-        .sub {
-            color: #3d4f6e;
+        .redirect-message {
+            background: linear-gradient(135deg, #1c2e4a, #2b3f5e);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
             font-size: 1.1rem;
-            font-weight: 400;
-            margin-bottom: 2.2rem;
-            border-bottom: 1px dashed #b9c4d4;
-            padding-bottom: 1rem;
-            display: inline-block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px -5px rgba(0,20,40,0.3);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
         .store-container {
@@ -67,7 +80,7 @@
             align-items: center;
             justify-content: center;
             gap: 1.5rem;
-            margin: 2rem 0 0.8rem;
+            margin: 0;
         }
 
         .store-link {
@@ -92,11 +105,11 @@
         }
 
         .store-link.apple {
-            background: #2c3e5c; /* deep navy */
+            background: #2c3e5c;
         }
 
         .store-link.google {
-            background: #1e3a5f; /* slightly different tone */
+            background: #1e3a5f;
         }
 
         .store-link:hover {
@@ -116,66 +129,10 @@
             filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
         }
 
-        .fallback-message {
-            background: #dfe6edc0;
-            padding: 1rem 1.5rem;
-            border-radius: 100px;
-            font-size: 1rem;
-            color: #1c2e4a;
-            border: 1px solid #ffffffaa;
-            backdrop-filter: blur(5px);
-            margin-top: 2rem;
-            display: inline-block;
-        }
-
-        .device-hint {
-            color: #4b5e7a;
-            font-size: 0.95rem;
-            margin-top: 2.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: #eef2f6b0;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            width: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-            backdrop-filter: blur(4px);
-            border: 1px solid white;
-        }
-
         .hidden {
             display: none !important;
         }
 
-        .android-badge, .ios-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 10px;
-            background: #33a555;
-            display: inline-block;
-        }
-
-        .dot.ios-dot {
-            background: #5c5cff;
-        }
-
-        hr {
-            border: none;
-            height: 1px;
-            background: linear-gradient(to right, transparent, #bac8dc, transparent);
-            margin: 1.8rem 0 0.8rem;
-        }
-
-        /* always visible only one link based on device, but we keep both in dom – hidden via js */
         @media (prefers-color-scheme: dark) {
             body {
                 background: linear-gradient(145deg, #1a232f, #131b26);
@@ -190,17 +147,8 @@
                 background-clip: text;
                 color: transparent;
             }
-            .sub, .device-hint {
-                color: #b7c7dd;
-            }
-            .fallback-message {
-                background: #283244c0;
-                color: #d5e0f0;
-                border-color: #5e6f88;
-            }
-            .device-hint {
-                background: #262f3eb0;
-                color: #ccdbf5;
+            .redirect-message {
+                background: linear-gradient(135deg, #2a3c5a, #354b6e);
             }
         }
     </style>
@@ -208,11 +156,20 @@
 <body>
     <div class="card" role="main">
         <h1>Maak | Riyad Bank</h1>
-        <div class="sub">download the official app</div>
+<center>
+    <br>
+<src img="maaklogo.png" width=50%>
+    <br>
+</center>
+        <!-- Auto-redirect message (shown while detecting) -->
+        <div id="redirect-message" class="redirect-message">
+            <div class="spinner"></div>
+            <span>detecting your device & redirecting...</span>
+        </div>
 
-        <!-- both store links – always present but visibility toggled by js -->
-        <div class="store-container">
-            <!-- Apple App Store link (iOS) - Maak Riyad Bank -->
+        <!-- Store Links Container (shown only if detection fails) -->
+        <div id="store-container" class="store-container hidden">
+            <!-- Apple App Store link (iOS) -->
             <a href="https://apps.apple.com/us/app/maak-riyad-bank/id6758004081" 
                class="store-link apple" 
                id="apple-link"
@@ -224,7 +181,7 @@
                 <span>App Store (iOS)</span>
             </a>
 
-            <!-- Google Play Store link (Android) - Maak Riyad Bank -->
+            <!-- Google Play Store link (Android) -->
             <a href="https://play.google.com/store/apps/details?id=com.riyadbank.staff.maak" 
                class="store-link google" 
                id="google-link"
@@ -236,113 +193,58 @@
                 <span>Google Play (Android)</span>
             </a>
         </div>
-
-        <!-- fallback / info line if detection fails (rare) -->
-        <div id="fallback-note" class="fallback-message hidden">
-            ⚡ could not detect OS — both links shown
-        </div>
-
-        <hr />
-
-        <div class="device-hint" id="device-indicator">
-            <span>📱 detecting device</span>
-        </div>
     </div>
 
     <script>
         (function() {
-            // Two link elements
-            const appleLink = document.getElementById('apple-link');
-            const googleLink = document.getElementById('google-link');
-            const fallbackDiv = document.getElementById('fallback-note');
-            const deviceIndicator = document.getElementById('device-indicator');
+            // Store URLs
+            const APPLE_URL = 'https://apps.apple.com/us/app/maak-riyad-bank/id6758004081';
+            const GOOGLE_URL = 'https://play.google.com/store/apps/details?id=com.riyadbank.staff.maak';
 
-            // Helper to show both (fallback)
-            function showBothLinks(reason) {
-                appleLink?.classList.remove('hidden');
-                googleLink?.classList.remove('hidden');
-                if (fallbackDiv) {
-                    fallbackDiv.classList.remove('hidden');
-                    // optional: update text with reason, but keep generic
-                }
-                if (deviceIndicator) {
-                    deviceIndicator.innerHTML = `<span>🔄 both stores shown (${reason})</span>`;
-                }
+            // Get elements
+            const redirectMessage = document.getElementById('redirect-message');
+            const storeContainer = document.getElementById('store-container');
+
+            // More robust iOS detection
+            function detectDevice() {
+                const ua = navigator.userAgent || navigator.vendor || window.opera;
+                
+                // Check for iOS
+                const iOS = /iPad|iPhone|iPod/.test(ua) || 
+                           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS 13+
+                
+                // Check for Android
+                const android = /Android/.test(ua);
+                
+                return { iOS, android };
             }
 
-            // Detect iOS: 
-            // - iPadOS 13+ returns "MacIntel" but with touch points – better to use maxTouchPoints, but we rely on userAgent for most.
-            //   For simplicity we use classic detection: /iPad|iPhone|iPod/. Also include Mac with touch for iPad.
-            function isIOS() {
-                const ua = window.navigator.userAgent;
-                const iosDevices = /iPhone|iPad|iPod/i.test(ua);
-                // iPad from iOS 13 uses "Macintosh" but also has touch. Many rely on navigator.platform and touch points
-                const isIpad = /Macintosh/i.test(ua) && 'ontouchend' in document; // basic iPad detection
-                return iosDevices || isIpad;
-            }
-
-            function isAndroid() {
-                return /Android/i.test(window.navigator.userAgent);
-            }
-
-            try {
-                const iOS = isIOS();
-                const android = isAndroid();
-
-                // Hide both initially (then show appropriate)
-                appleLink.classList.add('hidden');
-                googleLink.classList.add('hidden');
-                fallbackDiv.classList.add('hidden'); // ensure hidden
-
+            // Perform redirect or show buttons
+            function handleDevice() {
+                const { iOS, android } = detectDevice();
+                
+                // Log for debugging
+                console.log('Device detection:', { iOS, android, ua: navigator.userAgent });
+                
                 if (iOS) {
-                    // iOS device -> show only apple link
-                    appleLink.classList.remove('hidden');
-                    googleLink.classList.add('hidden');
-                    deviceIndicator.innerHTML = `
-                        <span class="ios-badge">
-                            <span class="dot ios-dot"></span> iOS device · showing App Store
-                        </span>
-                    `;
+                    // iOS device - redirect to App Store
+                    setTimeout(() => {
+                        window.location.href = APPLE_URL;
+                    }, 1500);
                 } else if (android) {
-                    // Android -> show only google play link
-                    googleLink.classList.remove('hidden');
-                    appleLink.classList.add('hidden');
-                    deviceIndicator.innerHTML = `
-                        <span class="android-badge">
-                            <span class="dot" style="background:#3ddc84;"></span> Android device · showing Play Store
-                        </span>
-                    `;
+                    // Android device - redirect to Play Store
+                    setTimeout(() => {
+                        window.location.href = GOOGLE_URL;
+                    }, 1500);
                 } else {
-                    // unknown device (windows pc, linux, etc) -> show both links (polite fallback)
-                    appleLink.classList.remove('hidden');
-                    googleLink.classList.remove('hidden');
-                    deviceIndicator.innerHTML = `<span>💻 desktop / unknown · both stores</span>`;
-                    // optional: also show fallback message
-                    fallbackDiv.classList.remove('hidden');
+                    // Unknown device - show buttons only
+                    redirectMessage.classList.add('hidden');
+                    storeContainer.classList.remove('hidden');
                 }
-
-                // one extra touch: if both hidden unexpectedly (should not happen) show fallback
-                if (appleLink.classList.contains('hidden') && googleLink.classList.contains('hidden')) {
-                    showBothLinks('fallback');
-                }
-
-                // adjust links to open in new tab, but also can add smart app redirect? 
-                // Already target="_blank", we keep it.
-                // optionally set the href with correct utm if needed, but example urls are fine.
-
-            } catch (e) {
-                // If any js error, show both links gracefully
-                console.warn('device detection error', e);
-                showBothLinks('error');
             }
 
-            // Final safe guard: if both still hidden after logic, force show both
-            if (appleLink.classList.contains('hidden') && googleLink.classList.contains('hidden')) {
-                appleLink.classList.remove('hidden');
-                googleLink.classList.remove('hidden');
-                if (fallbackDiv) fallbackDiv.classList.remove('hidden');
-                deviceIndicator.innerHTML = `<span>⚠️ showing all stores (fallback)</span>`;
-            }
+            // Run detection
+            handleDevice();
         })();
     </script>
 </body>
